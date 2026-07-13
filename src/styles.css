@@ -127,8 +127,6 @@
   background: var(--gradient-column);
   box-shadow: 0 0 0 1px oklch(0.55 0.03 70 / 0.3), inset 0 0 12px oklch(0.5 0.02 70 / 0.15);
   position: relative;
-}
-@utility column-classical {
   &::before {
     content: "";
     position: absolute; inset: 0;
