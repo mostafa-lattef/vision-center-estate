@@ -107,8 +107,6 @@
   background: var(--gradient-marble);
   box-shadow: var(--shadow-carved);
   position: relative;
-}
-@utility marble-surface {
   &::before {
     content: "";
     position: absolute; inset: 0;
