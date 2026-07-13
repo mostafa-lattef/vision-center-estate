@@ -77,14 +77,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Vision Center — A Prestigious Digital Business Building" },
+      { name: "description", content: "Vision Center is a classical commercial & administrative building online. Enter the lobby, walk the floors, and visit each business unit." },
+      { name: "author", content: "Vision Center · Powered by ReelCraft" },
+      { property: "og:title", content: "Vision Center — Digital Business Building" },
+      { property: "og:description", content: "Enter a classical marble building online. Shops, offices, clinics, companies — each behind its own window." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
