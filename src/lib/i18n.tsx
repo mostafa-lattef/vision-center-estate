@@ -20,7 +20,7 @@ const dict: Dict = {
   "search.button": { en: "Search", ar: "بحث" },
   "search.results": { en: "{n} results", ar: "{n} نتيجة" },
   "search.none": { en: "No matching units", ar: "لا توجد وحدات مطابقة" },
-  "lobby.title": { en: "Welcome to The Grand City", ar: "أهلاً بكم في المدينة الكبرى" },
+  "lobby.title": { en: "Welcome to The Fashion City", ar: "أهلاً بكم في مدينة الموصة" },
   "lobby.subtitle": { en: "A digital city of five towers where every business owns its own address. Step inside — the lobby leads you upward, floor by floor.", ar: "مدينة رقمية من خمسة أبراج يمتلك فيها كل عمل عنوانه الخاص. تفضّل بالدخول — يقودك البهو صعوداً، طابقاً تلو الآخر." },
   "lobby.enter": { en: "Enter the Building", ar: "ادخل المبنى" },
   "lobby.directory": { en: "View Directory", ar: "استعرض الدليل" },
@@ -41,7 +41,7 @@ const dict: Dict = {
   "unit.floor": { en: "Floor", ar: "الطابق" },
   "unit.category": { en: "Category", ar: "التصنيف" },
   "unit.link": { en: "Website link", ar: "رابط الموقع" },
-  "footer.expansion": { en: "The Grand City A · B · C · D · E — expanding the district.", ar: "المدينة الكبرى A · B · C · D · E — توسّع الحيّ التجاري." },
+  "footer.expansion": { en: "The Fashion City A · B · C · D · E — expanding the district.", ar: "مدينة الموضة A · B · C · D · E — توسّع الحيّ التجاري." },
 
   "auth.signin": { en: "Sign in", ar: "تسجيل الدخول" },
   "auth.signup": { en: "Create account", ar: "إنشاء حساب" },
