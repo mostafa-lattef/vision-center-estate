@@ -36,7 +36,53 @@ export type UnitRow = {
 
 export const FLOORS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
 
+export async function fetchTowers(): Promise<Tower[]> {
+  const { data, error } = await supabase
+    .from("towers")
+    .select("*")
+    .order("sort_order", { ascending: true });
 
+  if (error) throw error;
+
+  const towers = (data ?? []) as Tower[];
+
+  return towers.map((tower) => {
+    switch (tower.code) {
+      case "A":
+        return {
+          ...tower,
+          name_en: "AliBaba Tower",
+          name_ar: "برج علي بابا",
+        };
+      case "B":
+        return {
+          ...tower,
+          name_en: "Noon Tower",
+          name_ar: "برج نون",
+        };
+      case "C":
+        return {
+          ...tower,
+          name_en: "Shein Tower",
+          name_ar: "برج شي إن",
+        };
+      case "D":
+        return {
+          ...tower,
+          name_en: "Amazon Tower",
+          name_ar: "برج أمازون",
+        };
+      case "E":
+        return {
+          ...tower,
+          name_en: "AliExpress Tower",
+          name_ar: "برج علي إكسبريس",
+        };
+      default:
+        return tower;
+    }
+  });
+}
 
 export async function fetchTowers(): Promise<Tower[]> {
   const { data, error } = await supabase
