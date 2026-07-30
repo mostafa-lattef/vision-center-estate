@@ -41,11 +41,11 @@ export async function fetchTowers(): Promise<Tower[]> {
     .from("towers")
     .select("*")
     .order("sort_order", { ascending: true });
-    
+
   if (error) throw error;
-  
+
   const towers = (data ?? []) as Tower[];
-  
+
   return towers.map((tower) => {
     if (tower.code === "A") {
       return {
@@ -56,6 +56,14 @@ export async function fetchTowers(): Promise<Tower[]> {
     }
     return tower;
   });
+}
+
+export async function fetchUnits(towerId?: string): Promise<UnitRow[]> {
+  let q = supabase.from("units").select("*").order("floor").order("position");
+  if (towerId) q = q.eq("tower_id", towerId);
+  const { data, error } = await q;
+  if (error) throw error;
+  return (data ?? []) as UnitRow[];
 }
 
 /** Group units of one tower by floor number. */
