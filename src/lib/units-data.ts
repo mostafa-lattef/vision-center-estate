@@ -84,12 +84,62 @@ export async function fetchTowers(): Promise<Tower[]> {
   });
 }
 
-export async function fetchUnits(towerId?: string): Promise<UnitRow[]> {
-  let q = supabase.from("units").select("*").order("floor").order("position");
-  if (towerId) q = q.eq("tower_id", towerId);
-  const { data, error } = await q;
+export async function fetchTowers(): Promise<Tower[]> {
+  const { data, error } = await supabase
+    .from("towers")
+    .select("*")
+    .order("sort_order", { ascending: true });
+
   if (error) throw error;
-  return (data ?? []) as UnitRow[];
+
+  const towers = (data ?? []) as Tower[];
+
+  return towers.map((tower) => {
+    switch (tower.code) {
+      case "A":
+        return {
+          ...tower,
+          name_en: "AliBaba Tower",
+          name_ar: "برج علي بابا",
+          tagline_en: "GLOBAL WHOLESALE & FASHION",
+          tagline_ar: "الجملة العالمية والموضة",
+        };
+      case "B":
+        return {
+          ...tower,
+          name_en: "Noon Tower",
+          name_ar: "برج نون",
+          tagline_en: "TRENDS & LOCAL EXPRESS",
+          tagline_ar: "أحدث الصيحات والتسوق السريع",
+        };
+      case "C":
+        return {
+          ...tower,
+          name_en: "Shein Tower",
+          name_ar: "برج شي إن",
+          tagline_en: "ULTRA FAST FASHION & STYLE",
+          tagline_ar: "أزياء عالمية وأناقة عصرية",
+        };
+      case "D":
+        return {
+          ...tower,
+          name_en: "Amazon Tower",
+          name_ar: "برج أمازون",
+          tagline_en: "PREMIUM BRANDS & ACCESSORIES",
+          tagline_ar: "الماركات العالمية والإكسسوارات",
+        };
+      case "E":
+        return {
+          ...tower,
+          name_en: "AliExpress Tower",
+          name_ar: "برج علي إكسبريس",
+          tagline_en: "SMART DEALS & DIRECT FACTORY",
+          tagline_ar: "عروض المصانع والتسوق الذكي",
+        };
+      default:
+        return tower;
+    }
+  });
 }
 
 /** Group units of one tower by floor number. */
