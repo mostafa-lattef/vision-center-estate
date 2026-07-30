@@ -41,24 +41,17 @@ export async function fetchTowers(): Promise<Tower[]> {
     .from("towers")
     .select("*")
     .order("sort_order", { ascending: true });
+    
   if (error) throw error;
-  return (data ?? []) as Tower[];
-}
-
-export async function fetchTowers(): Promise<Tower[]> {
-  const { data, error } = await supabase
-    .from("towers")
-    .select("*")
-    .order("sort_order", { ascending: true });
-  if (error) throw error;
-
-  // تعديل اسم البرج A فوراً في الواجهة
-  return ((data ?? []) as Tower[]).map((tower) => {
+  
+  const towers = (data ?? []) as Tower[];
+  
+  return towers.map((tower) => {
     if (tower.code === "A") {
-      return { 
-        ...tower, 
-        name_en: "AliBaba Tower", 
-        name_ar: "برج علي بابا" 
+      return {
+        ...tower,
+        name_en: "AliBaba Tower",
+        name_ar: "برج علي بابا",
       };
     }
     return tower;
