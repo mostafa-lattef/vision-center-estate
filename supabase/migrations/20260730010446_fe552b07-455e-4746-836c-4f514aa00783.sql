@@ -152,7 +152,7 @@ CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users
 FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
 INSERT INTO public.towers (code, name_en, name_ar, tagline_en, tagline_ar, color, accent, floors, sort_order) VALUES
- ('A','Grand Vision Tower','برج فيجن الكبير','Commerce & retail','التجارة والتجزئة','#c9a227','#1b2a4a',8,1),
+ ('A','AliBaba Tower','برج علي بابا','Commerce & retail','التجارة والتجزئة','#c9a227','#1b2a4a',8,1),
  ('B','Marble Court','بلاط الرخام','Clinics & wellness','العيادات والصحة','#7fb3a8','#12333a',8,2),
  ('C','Sapphire House','دار الياقوت','Law & finance','القانون والمال','#6f8fd6','#141d3d',8,3),
  ('D','Amber Hall','قاعة العنبر','Companies & trade','الشركات والتجارة','#d98b45','#3a2210',8,4),
