@@ -9,6 +9,8 @@ export type Tower = {
   name_ar: string;
   tagline_en: string | null;
   tagline_ar: string | null;
+  description_en?: string | null;
+  description_ar?: string | null;
   color: string;
   accent: string;
   floors: number;
@@ -36,8 +38,6 @@ export type UnitRow = {
 
 export const FLOORS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
 
-
-
 export async function fetchTowers(): Promise<Tower[]> {
   const { data, error } = await supabase
     .from("towers")
@@ -57,6 +57,8 @@ export async function fetchTowers(): Promise<Tower[]> {
           name_ar: "برج علي بابا",
           tagline_en: "GLOBAL WHOLESALE & FASHION",
           tagline_ar: "الجملة العالمية والموضة",
+          description_en: "GLOBAL WHOLESALE & FASHION",
+          description_ar: "الجملة العالمية والموضة",
         };
       case "B":
         return {
@@ -65,6 +67,8 @@ export async function fetchTowers(): Promise<Tower[]> {
           name_ar: "برج نون",
           tagline_en: "TRENDS & LOCAL EXPRESS",
           tagline_ar: "أحدث الصيحات والتسوق السريع",
+          description_en: "TRENDS & LOCAL EXPRESS",
+          description_ar: "أحدث الصيحات والتسوق السريع",
         };
       case "C":
         return {
@@ -73,6 +77,8 @@ export async function fetchTowers(): Promise<Tower[]> {
           name_ar: "برج شي إن",
           tagline_en: "ULTRA FAST FASHION & STYLE",
           tagline_ar: "أزياء عالمية وأناقة عصرية",
+          description_en: "ULTRA FAST FASHION & STYLE",
+          description_ar: "أزياء عالمية وأناقة عصرية",
         };
       case "D":
         return {
@@ -81,6 +87,8 @@ export async function fetchTowers(): Promise<Tower[]> {
           name_ar: "برج أمازون",
           tagline_en: "PREMIUM BRANDS & ACCESSORIES",
           tagline_ar: "الماركات العالمية والإكسسوارات",
+          description_en: "PREMIUM BRANDS & ACCESSORIES",
+          description_ar: "الماركات العالمية والإكسسوارات",
         };
       case "E":
         return {
@@ -89,11 +97,21 @@ export async function fetchTowers(): Promise<Tower[]> {
           name_ar: "برج علي إكسبريس",
           tagline_en: "SMART DEALS & DIRECT FACTORY",
           tagline_ar: "عروض المصانع والتسوق الذكي",
+          description_en: "SMART DEALS & DIRECT FACTORY",
+          description_ar: "عروض المصانع والتسوق الذكي",
         };
       default:
         return tower;
     }
   });
+}
+
+export async function fetchUnits(towerId?: string): Promise<UnitRow[]> {
+  let q = supabase.from("units").select("*").order("floor").order("position");
+  if (towerId) q = q.eq("tower_id", towerId);
+  const { data, error } = await q;
+  if (error) throw error;
+  return (data ?? []) as UnitRow[];
 }
 
 /** Group units of one tower by floor number. */
