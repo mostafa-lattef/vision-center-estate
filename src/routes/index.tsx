@@ -9,9 +9,9 @@ import { fetchTowers, fetchUnits, unitName, unitCategory, type Tower } from "@/l
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Grand City — Digital Business Towers" },
+      { title: "The Fashion City — Digital Business Towers" },
       { name: "description", content: "Five classical towers, floor by floor: shops, clinics, offices and companies each with their own digital address." },
-      { property: "og:title", content: "The Grand City — Digital Business Towers" },
+      { property: "og:title", content: "The Fashion City — Digital Business Towers" },
       { property: "og:description", content: "Explore five classical towers of shops, clinics, offices and companies — every unit with its own address." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
