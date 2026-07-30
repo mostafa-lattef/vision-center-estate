@@ -80,10 +80,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Vision Center — A Prestigious Digital Business Building" },
       { name: "description", content: "Vision Center is a classical commercial & administrative building online. Enter the lobby, walk the floors, and visit each business unit." },
       { name: "author", content: "Vision Center · Powered by ReelCraft" },
-      { property: "og:title", content: "Vision Center — Digital Business Building" },
-      { property: "og:description", content: "Enter a classical marble building online. Shops, offices, clinics, companies — each behind its own window." },
+      { property: "og:title", content: "Vision Center — A Prestigious Digital Business Building" },
+      { property: "og:description", content: "Vision Center is a classical commercial & administrative building online. Enter the lobby, walk the floors, and visit each business unit." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Vision Center — A Prestigious Digital Business Building" },
+      { name: "twitter:description", content: "Vision Center is a classical commercial & administrative building online. Enter the lobby, walk the floors, and visit each business unit." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/333e74fd-9156-4201-98e4-b020c8a41462/id-preview-6d1e6df9--9628c605-6f37-4f4b-8498-b40772569f24.lovable.app-1783917198673.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/333e74fd-9156-4201-98e4-b020c8a41462/id-preview-6d1e6df9--9628c605-6f37-4f4b-8498-b40772569f24.lovable.app-1783917198673.png" },
     ],
     links: [
       {
