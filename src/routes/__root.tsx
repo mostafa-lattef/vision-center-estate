@@ -77,17 +77,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vision Center — A Prestigious Digital Business Building" },
+      { title: "Fashion City — A Prestigious Digital Business Building" },
       { name: "description", content: "Vision Center is a classical commercial & administrative building online. Enter the lobby, walk the floors, and visit each business unit." },
       { name: "author", content: "Vision Center · Powered by ReelCraft" },
-      { property: "og:title", content: "Vision Center — A Prestigious Digital Business Building" },
+      { property: "og:title", content: "Fashion City — A Prestigious Digital Business Building" },
       { property: "og:description", content: "Vision Center is a classical commercial & administrative building online. Enter the lobby, walk the floors, and visit each business unit." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vision Center — A Prestigious Digital Business Building" },
+      { name: "twitter:title", content: "Fashion City — A Prestigious Digital Business Building" },
       { name: "twitter:description", content: "Vision Center is a classical commercial & administrative building online. Enter the lobby, walk the floors, and visit each business unit." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/333e74fd-9156-4201-98e4-b020c8a41462/id-preview-6d1e6df9--9628c605-6f37-4f4b-8498-b40772569f24.lovable.app-1783917198673.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/333e74fd-9156-4201-98e4-b020c8a41462/id-preview-6d1e6df9--9628c605-6f37-4f4b-8498-b40772569f24.lovable.app-1783917198673.png" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/f6f56149-41c7-434c-9c79-234330d068c9" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/f6f56149-41c7-434c-9c79-234330d068c9" },
     ],
     links: [
       {
