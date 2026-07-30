@@ -5,7 +5,7 @@ export type Lang = "en" | "ar";
 type Dict = Record<string, { en: string; ar: string }>;
 
 const dict: Dict = {
-  "brand.name": { en: "The Grand City", ar: "المدينة الكبرى" },
+  "brand.name": { en: "The Fashion City", ar: "مدينة الموضة" },
   "brand.tagline": { en: "A Prestigious Business Complex", ar: "مجمّع أعمال راقٍ" },
   "brand.powered": { en: "Powered by ReelCraft", ar: "مقدَّم من ريل كرافت" },
   "nav.home": { en: "Home", ar: "الرئيسية" },
