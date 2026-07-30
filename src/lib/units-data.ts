@@ -47,28 +47,6 @@ export async function fetchTowers(): Promise<Tower[]> {
   const towers = (data ?? []) as Tower[];
 
   return towers.map((tower) => {
-    if (tower.code === "A") {
-      return {
-        ...tower,
-        name_en: "AliBaba Tower",
-        name_ar: "برج علي بابا",
-      };
-    }
-    return tower;
-  });
-}
-
-export async function fetchTowers(): Promise<Tower[]> {
-  const { data, error } = await supabase
-    .from("towers")
-    .select("*")
-    .order("sort_order", { ascending: true });
-
-  if (error) throw error;
-
-  const towers = (data ?? []) as Tower[];
-
-  return towers.map((tower) => {
     switch (tower.code) {
       case "A":
         return {
@@ -104,4 +82,30 @@ export async function fetchTowers(): Promise<Tower[]> {
         return tower;
     }
   });
+}
+
+export async function fetchUnits(towerId?: string): Promise<UnitRow[]> {
+  let q = supabase.from("units").select("*").order("floor").order("position");
+  if (towerId) q = q.eq("tower_id", towerId);
+  const { data, error } = await q;
+  if (error) throw error;
+  return (data ?? []) as UnitRow[];
+}
+
+/** Group units of one tower by floor number. */
+export function groupByFloor(units: UnitRow[]): Record<number, UnitRow[]> {
+  const map: Record<number, UnitRow[]> = {};
+  for (const u of units) (map[u.floor] ??= []).push(u);
+  for (const k of Object.keys(map)) map[Number(k)].sort((a, b) => a.position - b.position);
+  return map;
+}
+
+export function unitName(u: UnitRow, lang: "en" | "ar") {
+  return (lang === "ar" ? u.name_ar : u.name_en) || "";
+}
+export function unitCategory(u: UnitRow, lang: "en" | "ar") {
+  return lang === "ar" ? u.category_ar : u.category_en;
+}
+export function unitDescription(u: UnitRow, lang: "en" | "ar") {
+  return lang === "ar" ? u.description_ar : u.description_en;
 }
