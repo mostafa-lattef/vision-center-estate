@@ -45,12 +45,24 @@ export async function fetchTowers(): Promise<Tower[]> {
   return (data ?? []) as Tower[];
 }
 
-export async function fetchUnits(towerId?: string): Promise<UnitRow[]> {
-  let q = supabase.from("units").select("*").order("floor").order("position");
-  if (towerId) q = q.eq("tower_id", towerId);
-  const { data, error } = await q;
+export async function fetchTowers(): Promise<Tower[]> {
+  const { data, error } = await supabase
+    .from("towers")
+    .select("*")
+    .order("sort_order", { ascending: true });
   if (error) throw error;
-  return (data ?? []) as UnitRow[];
+
+  // تعديل اسم البرج A فوراً في الواجهة
+  return ((data ?? []) as Tower[]).map((tower) => {
+    if (tower.code === "A") {
+      return { 
+        ...tower, 
+        name_en: "AliBaba Tower", 
+        name_ar: "برج علي بابا" 
+      };
+    }
+    return tower;
+  });
 }
 
 /** Group units of one tower by floor number. */
