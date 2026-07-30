@@ -1,13 +1,14 @@
 import { useState } from "react";
-import type { Unit as UnitT } from "@/lib/units-data";
+import type { UnitRow } from "@/lib/units-data";
+import { unitName, unitCategory } from "@/lib/units-data";
 import { UnitHoverCard } from "./HoverCard";
 import { useI18n } from "@/lib/i18n";
 
 /**
- * A single window/unit on the façade. Renders a classical arched or rectangular
- * window frame, decorative pediment, balcony rail, and status-driven content.
+ * A single window/unit on the façade — now a large, legible card with the
+ * unit number carved above the sill.
  */
-export function Unit({ unit, arched = false, tall = false }: { unit: UnitT; arched?: boolean; tall?: boolean }) {
+export function Unit({ unit, arched = false, tall = false }: { unit: UnitRow; arched?: boolean; tall?: boolean }) {
   const { lang, t } = useI18n();
   const [hover, setHover] = useState(false);
 
@@ -16,7 +17,8 @@ export function Unit({ unit, arched = false, tall = false }: { unit: UnitT; arch
   const isComing = unit.status === "coming";
   const isClosed = unit.status === "closed";
 
-  const initial = unit.name[lang]?.trim()?.charAt(0) || "•";
+  const name = unitName(unit, lang);
+  const initial = name.trim().charAt(0) || "◇";
 
   return (
     <div
@@ -25,11 +27,11 @@ export function Unit({ unit, arched = false, tall = false }: { unit: UnitT; arch
       onMouseLeave={() => setHover(false)}
     >
       {/* Pediment cap above window */}
-      <div className="relative h-3 w-[110%] -mb-[1px]">
-        <div className="absolute inset-x-2 bottom-0 h-2 cornice-relief rounded-sm" />
+      <div className="relative h-4 w-[110%] -mb-[1px]">
+        <div className="absolute inset-x-2 bottom-0 h-2.5 cornice-relief rounded-sm" />
         {unit.featured && (
           <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-            <span className="gold-shimmer inline-block h-2 w-2 rotate-45 bg-gold shadow-[0_0_8px_var(--color-gold)]" />
+            <span className="gold-shimmer inline-block h-2.5 w-2.5 rotate-45 bg-gold shadow-[0_0_8px_var(--color-gold)]" />
           </div>
         )}
       </div>
@@ -37,22 +39,22 @@ export function Unit({ unit, arched = false, tall = false }: { unit: UnitT; arch
       {/* The window itself */}
       <button
         type="button"
-        onClick={() => { if (isActive && unit.url) window.location.href = unit.url; }}
+        onClick={() => { if (isActive && unit.url && unit.url !== "#") window.open(unit.url, "_blank", "noopener"); }}
         className={[
           "group relative w-full transition-all duration-300",
-          tall ? "h-32" : "h-24",
+          tall ? "h-56" : "h-44",
           "window-frame window-mullion-cross",
           arched ? "rounded-t-full" : "",
           hover ? "unit-glow-hover" : "",
           unit.featured ? "unit-glow-featured" : "",
-          isActive ? "cursor-pointer" : isAvailable ? "cursor-pointer" : "cursor-default",
+          isActive && unit.url ? "cursor-pointer" : "cursor-default",
         ].join(" ")}
-        aria-label={isAvailable ? t("unit.available") : unit.name[lang]}
+        aria-label={`${t("unit.number")} ${unit.unit_number} — ${isAvailable ? t("unit.available") : name}`}
       >
         {/* Glass interior tint by status */}
         <div
           className={[
-            "absolute inset-1 flex items-center justify-center overflow-hidden",
+            "absolute inset-1 flex flex-col items-center justify-center overflow-hidden px-2",
             arched ? "rounded-t-full" : "rounded-sm",
           ].join(" ")}
           style={{
@@ -63,48 +65,58 @@ export function Unit({ unit, arched = false, tall = false }: { unit: UnitT; arch
               : "linear-gradient(180deg, oklch(0.25 0.02 260) 0%, oklch(0.15 0.02 260) 100%)",
           }}
         >
-          {/* Content per state */}
+          {/* Unit number plate — always visible */}
+          <span
+            className={[
+              "absolute top-2 rounded-sm border px-2 py-0.5 font-display text-[11px] tracking-[0.2em]",
+              isAvailable
+                ? "border-navy/40 bg-navy/10 text-navy-deep"
+                : "border-gold/50 bg-navy-deep/50 text-gold-soft",
+            ].join(" ")}
+          >
+            {unit.unit_number}
+          </span>
+
           {isActive && (
-            <div className="relative z-10 flex flex-col items-center px-1 text-center">
-              <div className="font-display text-2xl leading-none gold-text drop-shadow-[0_1px_2px_oklch(0.1_0.02_260/0.8)]">
+            <div className="relative z-10 flex flex-col items-center pt-4 text-center">
+              <div className="font-display text-4xl leading-none gold-text drop-shadow-[0_1px_2px_oklch(0.1_0.02_260/0.8)]">
                 {initial}
               </div>
-              <div className="mt-0.5 line-clamp-1 max-w-full text-[9px] font-semibold uppercase tracking-wider text-gold-soft">
-                {unit.name[lang]}
+              <div className="mt-1.5 line-clamp-2 max-w-full text-[12px] font-semibold uppercase tracking-wider text-gold-soft">
+                {name}
               </div>
+              <div className="mt-1 text-[10px] uppercase tracking-widest text-marble/60">{unitCategory(unit, lang)}</div>
             </div>
           )}
           {isAvailable && (
-            <div className="flex flex-col items-center gap-0.5 px-1 text-center text-navy-deep">
-              <span className="font-display text-lg leading-none">◇</span>
-              <span className="text-[8px] font-semibold uppercase tracking-widest">{t("unit.available")}</span>
+            <div className="flex flex-col items-center gap-1 pt-4 text-center text-navy-deep">
+              <span className="font-display text-3xl leading-none">◇</span>
+              <span className="text-[11px] font-semibold uppercase tracking-widest">{t("unit.available")}</span>
             </div>
           )}
           {isComing && (
-            <div className="flex flex-col items-center px-1 text-center">
-              <span className="font-display text-sm leading-tight text-marble">{t("unit.coming")}</span>
+            <div className="flex flex-col items-center pt-4 text-center">
+              <span className="font-display text-lg leading-tight text-marble">{t("unit.coming")}</span>
             </div>
           )}
           {isClosed && (
-            <div className="flex flex-col items-center px-1 text-center opacity-60">
-              <span className="font-display text-[10px] uppercase tracking-widest text-marble-shadow">{t("unit.closed")}</span>
+            <div className="flex flex-col items-center pt-4 text-center opacity-70">
+              <span className="font-display text-xs uppercase tracking-widest text-marble-shadow">{t("unit.closed")}</span>
             </div>
           )}
 
-          {/* Interior light glow for active units */}
           {isActive && (
             <div className="absolute inset-0 opacity-60" style={{ background: "radial-gradient(circle at 50% 30%, oklch(0.85 0.1 82 / 0.35) 0%, transparent 60%)" }} />
           )}
         </div>
 
         {/* Sill */}
-        <div className="absolute -bottom-1 left-[-6%] right-[-6%] h-1.5 cornice-relief rounded-sm" />
+        <div className="absolute -bottom-1 left-[-6%] right-[-6%] h-2 cornice-relief rounded-sm" />
       </button>
 
       {/* Balcony rail below sill */}
-      <div className="relative -mt-0.5 h-3 w-[115%]">
-        <div className="absolute inset-x-1 bottom-0 h-2.5 balcony-rail rounded-sm" />
-        {/* Decorative statue for featured / mid-slot */}
+      <div className="relative -mt-0.5 h-4 w-[115%]">
+        <div className="absolute inset-x-1 bottom-0 h-3 balcony-rail rounded-sm" />
         {unit.featured && (
           <div className="absolute left-1/2 -bottom-3 -translate-x-1/2">
             <StatueMini />
