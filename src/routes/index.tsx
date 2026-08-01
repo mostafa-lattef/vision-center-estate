@@ -12,7 +12,7 @@ export const Route = createFileRoute("/")({
       { title: "The Fashion City — Digital Business Towers" },
       { name: "description", content: "Five classical towers, floor by floor: shops, clinics, offices and companies each with their own digital address." },
       { property: "og:title", content: "The Fashion City — Digital Business Towers" },
-      { property: "og:description", content: "Explore five classical towers of shops, clinics, offices and companies — every unit with its own address." },
+      { property: "og:description", content: "Five classical towers, floor by floor: shops, clinics, offices and companies each with their own digital address." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
