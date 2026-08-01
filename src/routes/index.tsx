@@ -77,6 +77,9 @@ function Page() {
             <a href="#towers" className="rounded-sm border border-gold/40 bg-transparent px-5 py-2.5 font-display text-sm uppercase tracking-widest text-marble transition hover:bg-gold/10">
               {t("lobby.directory")}
             </a>
+            <Link to="/shop" className="rounded-sm border border-gold/40 bg-transparent px-5 py-2.5 font-display text-sm uppercase tracking-widest text-marble transition hover:bg-gold/10">
+              {lang === "ar" ? "المتجر" : "The Boutique"}
+            </Link>
           </div>
         </div>
       </section>
