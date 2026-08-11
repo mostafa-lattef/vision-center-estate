@@ -1,0 +1,30 @@
+name: Test Auto Scraper
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * 0'
+jobs:
+  run-scraper:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Dependencies
+        run: |
+          npm init -y
+          npm pkg set type="module"
+          npm install @supabase/supabase-js ws axios cheerio tsx
+
+      - name: Execute Scraper Script
+        env:
+          VITE_SUPABASE_URL: "https://qpwmifetaezxhxxwcjxn.supabase.co"
+          VITE_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_b223dJzpbKbMi66C76Jjww_QrW-knpt"
+          SUPABASE_PUBLISHABLE_KEY: "sb_publishable_b223dJzpbKbMi66C76Jjww_QrW-knpt"
+        run: npx tsx scripts/fetch-alibaba.ts
